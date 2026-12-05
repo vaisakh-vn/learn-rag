@@ -1,0 +1,26 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Source documents are local only; keep the folder itself
+data/raw/*
+!data/raw/.gitkeep
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS and editor
+.DS_Store
+.idea/

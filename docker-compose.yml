@@ -1,0 +1,69 @@
+# Local development stack.
+#
+#   docker compose up -d                 start Qdrant and Phoenix
+#   docker compose build rag             build the application image
+#   docker compose run --rm rag check    run a CLI command in a container
+#   docker compose down                  stop everything (data is kept)
+#   docker compose down -v               stop and delete all stored data
+#
+# Ports are bound to 127.0.0.1, so nothing is reachable from the network.
+
+name: rag
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333" # HTTP API and dashboard
+      - "127.0.0.1:6334:6334" # gRPC
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    healthcheck:
+      # The image has no curl or wget, so open a TCP connection with bash.
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  phoenix:
+    image: arizephoenix/phoenix:version-22.1.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6006:6006" # UI and OTLP over HTTP
+      - "127.0.0.1:4317:4317" # OTLP over gRPC
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+    volumes:
+      - phoenix_data:/mnt/data
+
+  # The application. It is in the "cli" profile, so `docker compose up` does
+  # not start it. Run commands with `docker compose run --rm rag <command>`.
+  rag:
+    build:
+      context: .
+    image: rag:dev
+    profiles: ["cli"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Inside the Compose network, services are reached by name.
+      QDRANT_URL: http://qdrant:6333
+      PHOENIX_COLLECTOR_ENDPOINT: http://phoenix:6006
+      # Ollama runs on the host, because containers on macOS cannot use the GPU.
+      OLLAMA_HOST: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # needed on Linux, harmless on macOS
+    volumes:
+      - ./data:/app/data
+      - hf_cache:/home/rag/.cache/huggingface
+    depends_on:
+      qdrant:
+        condition: service_healthy
+
+volumes:
+  qdrant_storage:
+  phoenix_data:
+  hf_cache:
