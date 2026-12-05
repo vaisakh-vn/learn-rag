@@ -20,6 +20,10 @@ data
 notebooks
 
 tests
+docs
+site
+mkdocs.yml
+.github
 docker-compose.yml
 Dockerfile
 .dockerignore

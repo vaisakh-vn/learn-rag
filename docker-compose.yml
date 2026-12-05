@@ -3,6 +3,7 @@
 #   docker compose up -d                 start Qdrant and Phoenix
 #   docker compose build rag             build the application image
 #   docker compose run --rm rag check    run a CLI command in a container
+#   docker compose --profile docs up docs   preview the documentation site
 #   docker compose down                  stop everything (data is kept)
 #   docker compose down -v               stop and delete all stored data
 #
@@ -62,6 +63,16 @@ services:
     depends_on:
       qdrant:
         condition: service_healthy
+
+  # Live preview of the documentation site at http://localhost:8001.
+  # Start it with `docker compose --profile docs up docs`.
+  docs:
+    image: squidfunk/mkdocs-material:9.8.2
+    profiles: ["docs"]
+    ports:
+      - "127.0.0.1:8001:8000"
+    volumes:
+      - .:/docs
 
 volumes:
   qdrant_storage:

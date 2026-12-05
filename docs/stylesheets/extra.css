@@ -1,0 +1,263 @@
+/* Brand colours ------------------------------------------------------------ */
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #4338ca;
+  --md-primary-fg-color--light: #6366f1;
+  --md-primary-fg-color--dark: #3730a3;
+  --md-accent-fg-color: #0d9488;
+  --rag-hero-from: #4338ca;
+  --rag-hero-to: #0d9488;
+  --rag-card-border: rgba(67, 56, 202, 0.16);
+  --rag-soft-bg: rgba(67, 56, 202, 0.05);
+  --rag-strong-bg: #4338ca;
+  --rag-strong-fg: #ffffff;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 235;
+  --md-primary-fg-color: #1e1b4b;
+  --md-primary-fg-color--light: #312e81;
+  --md-primary-fg-color--dark: #16143a;
+  --md-accent-fg-color: #2dd4bf;
+  --md-typeset-a-color: #a5b4fc;
+  --rag-hero-from: #a5b4fc;
+  --rag-hero-to: #5eead4;
+  --rag-card-border: rgba(165, 180, 252, 0.22);
+  --rag-soft-bg: rgba(165, 180, 252, 0.06);
+  --rag-strong-bg: #a5b4fc;
+  --rag-strong-fg: #1e1b4b;
+}
+
+/* In dark mode the header colour is too dark to use for buttons. */
+[data-md-color-scheme="slate"] .md-typeset .md-button {
+  color: var(--rag-strong-bg);
+  border-color: var(--rag-strong-bg);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary {
+  color: var(--rag-strong-fg);
+  background-color: var(--rag-strong-bg);
+  border-color: var(--rag-strong-bg);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button:is(:focus, :hover) {
+  color: var(--rag-strong-fg);
+  background-color: var(--md-accent-fg-color);
+  border-color: var(--md-accent-fg-color);
+}
+
+/* Typography --------------------------------------------------------------- */
+
+.md-typeset h1 {
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.md-typeset h2 {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  margin-top: 2.2em;
+}
+
+.md-typeset h3 {
+  font-weight: 600;
+}
+
+/* Home page hero ----------------------------------------------------------- */
+
+.md-typeset .hero {
+  text-align: center;
+  padding: 3.5rem 1rem 2.5rem;
+  margin: 0 auto 1.5rem;
+  max-width: 46rem;
+}
+
+.md-typeset .hero h1 {
+  font-size: 2.9rem;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin: 0 0 1rem;
+  color: var(--rag-hero-from);
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .md-typeset .hero h1 {
+    background: linear-gradient(100deg, var(--rag-hero-from), var(--rag-hero-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* The permalink marker is noise next to a centred headline. */
+.md-typeset .hero h1 .headerlink {
+  display: none;
+}
+
+.md-typeset .hero p {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--md-default-fg-color--light);
+  margin: 0 auto 1.6rem;
+  max-width: 38rem;
+}
+
+.md-typeset .hero .md-button {
+  margin: 0.25rem 0.3rem;
+  border-radius: 0.5rem;
+  padding: 0.6em 1.5em;
+}
+
+.md-typeset .eyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--md-accent-fg-color);
+  margin-bottom: 0.9rem;
+}
+
+/* Cards -------------------------------------------------------------------- */
+
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid.cards > ol > li {
+  border: 1px solid var(--rag-card-border);
+  border-radius: 0.6rem;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid.cards > ol > li:hover {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.md-typeset .grid.cards .twemoji.lg {
+  color: var(--md-accent-fg-color);
+}
+
+/* Numbered pipeline steps on the home page. Wraps on narrow screens. */
+
+.md-typeset ol.pipeline {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.6rem;
+  margin: 1.5em 0;
+  padding: 0;
+}
+
+.md-typeset ol.pipeline > li {
+  counter-increment: step;
+  margin: 0;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--rag-card-border);
+  border-radius: 0.6rem;
+  background: var(--rag-soft-bg);
+}
+
+.md-typeset ol.pipeline > li::before {
+  content: counter(step);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-bottom: 0.6rem;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--rag-strong-fg);
+  background: var(--rag-strong-bg);
+}
+
+.md-typeset ol.pipeline strong {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.15rem;
+}
+
+.md-typeset ol.pipeline span {
+  display: block;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  color: var(--md-default-fg-color--light);
+}
+
+/* A grid that stays at two columns, for sets of four items. */
+@media screen and (min-width: 45em) {
+  .md-typeset .grid.two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Status labels used on the roadmap and command line pages ------------------ */
+
+.md-typeset .status {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.12em 0.6em;
+  border-radius: 1em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.md-typeset .status--done {
+  color: #0f766e;
+  background: rgba(13, 148, 136, 0.14);
+}
+
+.md-typeset .status--next {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.16);
+}
+
+.md-typeset .status--planned {
+  color: var(--md-default-fg-color--light);
+  background: var(--md-default-fg-color--lightest);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .status--done {
+  color: #5eead4;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .status--next {
+  color: #fcd34d;
+}
+
+/* Tables, code and diagrams ------------------------------------------------- */
+
+.md-typeset table:not([class]) {
+  border-radius: 0.5rem;
+  font-size: 0.72rem;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--rag-soft-bg);
+  font-weight: 650;
+}
+
+/* Keep file paths and variable names on one line; wide tables scroll. */
+.md-typeset table:not([class]) code {
+  white-space: nowrap;
+}
+
+.md-typeset pre > code {
+  border-radius: 0.5rem;
+}
+
+.md-typeset .mermaid {
+  text-align: center;
+  margin: 1.5em 0;
+}
+
+.md-typeset .md-button {
+  border-radius: 0.5rem;
+}

@@ -18,6 +18,9 @@ dev = [
     "pytest>=8.3",
     "ruff>=0.8",
 ]
+docs = [
+    "mkdocs-material>=9.8,<10",
+]
 
 [build-system]
 requires = ["hatchling"]

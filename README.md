@@ -6,6 +6,8 @@ The goal is understanding, so every stage of the pipeline is written by hand on 
 
 Everything runs on a local machine with Docker. Nothing here is set up for deployment.
 
+**Documentation: [vaisakh-vn.github.io/learn-rag](https://vaisakh-vn.github.io/learn-rag/)**. The site explains the concepts, the architecture and each guide in more depth than this README.
+
 > **Status: project setup done, pipeline not started.** The Docker stack, typed settings and a `rag check` command exist. No RAG code has been written yet. Sections marked "planned" describe the target design, and the [roadmap](#roadmap) tracks what exists.
 
 ## Contents
@@ -108,6 +110,7 @@ Each phase ends with something that runs and something that is measured. Later p
 - [x] `docker-compose.yml` for Qdrant, Phoenix and the application
 - [x] Typed settings and `.env.example`
 - [x] `rag check` command that tests the setup
+- [x] Documentation site, published with GitHub Pages
 - [ ] A small corpus of documents in `data/raw/`
 
 ### Phase 1: Naive RAG baseline
@@ -339,7 +342,10 @@ Rag/
 ├── pyproject.toml           ✓ dependencies and tool settings
 ├── uv.lock                  ✓ exact dependency versions
 ├── Dockerfile               ✓ application image
-├── docker-compose.yml       ✓ Qdrant, Phoenix and the application
+├── docker-compose.yml       ✓ Qdrant, Phoenix, the application and docs preview
+├── mkdocs.yml               ✓ documentation site settings
+├── docs/                    ✓ documentation pages
+├── .github/workflows/       ✓ publishes the docs to GitHub Pages
 ├── .dockerignore            ✓
 ├── .env.example             ✓
 ├── data/
@@ -436,6 +442,16 @@ uv run rag check           # run the CLI on the host, without Docker
 ```
 
 After changing dependencies in `pyproject.toml`, run `uv lock` and commit `uv.lock`. The image build fails if the two are out of sync, which keeps builds reproducible.
+
+### Documentation site
+
+The pages live in `docs/` as Markdown and are built with Material for MkDocs. Preview them with live reload at http://localhost:8001:
+
+```bash
+docker compose --profile docs up docs
+```
+
+Pushing to `main` publishes the site to GitHub Pages through `.github/workflows/docs.yml`.
 
 Conventions:
 

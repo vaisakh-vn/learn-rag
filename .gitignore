@@ -14,6 +14,9 @@ build/
 .coverage
 htmlcov/
 
+# Built documentation site
+site/
+
 # Source documents are local only; keep the folder itself
 data/raw/*
 !data/raw/.gitkeep
